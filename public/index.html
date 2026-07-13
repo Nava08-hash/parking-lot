@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Parklo parking operations dashboard" />
+    <title>Parklo — Parking Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Parklo home">
+        <span class="brand-mark">P</span>
+        <span>parklo</span>
+      </a>
+      <div class="live-status"><span></span> Operations online</div>
+      <button class="primary compact" data-open-park>+ Park vehicle</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Live facility overview</p>
+          <h1>Every space.<br /><em>Under control.</em></h1>
+        </div>
+        <p class="hero-copy">A clear, real-time view of arrivals, departures, capacity, and revenue.</p>
+      </section>
+
+      <section class="stats" aria-label="Parking statistics">
+        <article><span>Available</span><strong id="available-stat">—</strong><small>spaces ready</small></article>
+        <article class="dark"><span>Occupied</span><strong id="occupied-stat">—</strong><small id="occupancy-stat">loading capacity</small></article>
+        <article><span>Revenue</span><strong id="revenue-stat">—</strong><small>total collected</small></article>
+        <article><span>Vehicles</span><strong id="vehicles-stat">—</strong><small>all-time arrivals</small></article>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div><p class="eyebrow">Facility map</p><h2>Parking floor</h2></div>
+          <div class="legend"><span><i class="free"></i>Available</span><span><i class="taken"></i>Occupied</span><span><i class="vip"></i>VIP</span></div>
+        </div>
+        <div id="parking-grid" class="parking-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="operations">
+        <div class="activity-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">Movement log</p><h2>Recent activity</h2></div>
+            <button class="text-button" id="refresh-button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ticket</th><th>Vehicle</th><th>Type</th><th>Slot</th><th>Status</th><th>Fee</th></tr></thead>
+              <tbody id="activity-body"></tbody>
+            </table>
+          </div>
+          <div id="activity-empty" class="empty-state" hidden>No activity yet. Park the first vehicle to begin.</div>
+        </div>
+
+        <aside class="quick-panel">
+          <p class="eyebrow">Quick actions</p>
+          <h2>Move faster</h2>
+          <button class="action-card" data-open-park><span>01</span><div><strong>Park a vehicle</strong><small>Assign the next available slot</small></div><b>↗</b></button>
+          <button class="action-card" data-open-exit><span>02</span><div><strong>Process an exit</strong><small>Calculate fee and release space</small></div><b>↗</b></button>
+          <form id="search-form" class="search-box">
+            <label for="search-input">Find a vehicle</label>
+            <div><input id="search-input" placeholder="Ticket or plate" required /><button aria-label="Search">→</button></div>
+          </form>
+          <div id="search-result" class="search-result" hidden></div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="park-dialog">
+      <form id="park-form" class="dialog-card">
+        <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+        <p class="eyebrow">New arrival</p><h2>Park a vehicle</h2>
+        <label>Vehicle number<input name="vehicleNumber" placeholder="ABC 1234" autocomplete="off" required /></label>
+        <label>Vehicle type<select name="vehicleType"><option>Car</option><option>Bike</option><option>Truck</option></select></label>
+        <label class="check"><input name="vip" type="checkbox" /><span>VIP priority vehicle</span></label>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="primary" type="submit">Assign parking space</button>
+      </form>
+    </dialog>
+
+    <dialog id="exit-dialog">
+      <form id="exit-form" class="dialog-card">
+        <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+        <p class="eyebrow">Departure</p><h2>Process an exit</h2>
+        <label>Ticket or vehicle number<input name="identifier" placeholder="1001 or ABC 1234" autocomplete="off" required /></label>
+        <p class="form-error" aria-live="polite"></p>
+        <button class="primary" type="submit">Calculate fee & release</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
